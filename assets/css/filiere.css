@@ -1,0 +1,61 @@
+/* Action links styles */
+.action-links {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.action-links a {
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.action-links a i {
+    font-size: 1rem;
+}
+
+.action-links .edit-link {
+    background: #3498db;
+    color: white;
+}
+
+.action-links .edit-link:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.action-links .delete-link {
+    background: #e74c3c;
+    color: white;
+}
+
+.action-links .delete-link:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Table styles update */
+td .action-links {
+    justify-content: flex-start;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .action-links {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .action-links a {
+        width: 100%;
+        justify-content: center;
+    }
+} 

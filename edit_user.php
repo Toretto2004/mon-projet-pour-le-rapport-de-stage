@@ -70,6 +70,9 @@ if(isset($_POST['update_user'])) {
                 <li><a href="student_list.php">Les étudiants</a></li>
                 <li><a href="user_management.php">Les utilisateurs</a></li>
                 <li> <a href="type_of_formations">Les formations</a> </li>
+                <li><a href="filière.php">Les filières</a></li>
+                <li><a href="specialite.php">Les spécialités</a></li>
+                <li><a href="waiting_student_list.php">Les étudiants à valider</a></li>
                 <li><a href="logout.php">Déconnexion</a></li>
             </ul>
         </div>
@@ -99,7 +102,7 @@ if(isset($_POST['update_user'])) {
     </div>
     <footer>
         <div><img src="assets/images/chapeau.png" alt="Logo ESTAD"></div>
-        <span>copyright&copy; 2024 ESTAD University</span>
+        <span>copyright&copy; <?php echo date("Y");?> ESTAD University</span>
     </footer>
 </body>
 </html>

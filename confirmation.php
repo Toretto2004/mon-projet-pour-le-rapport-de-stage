@@ -18,6 +18,8 @@
         // Créer une instance de la classe Database
         $database = new Database();
         $db = $database->getConnection();
+        //recuperation de la date de naissance
+        $date_naissance = $_POST['date_de_naissance'];
 
         // Requête pour récupérer les détails de l'étudiant
         $query = "SELECT id, prenom, deuxieme_prenom, nom_de_famille, sexe, date_de_naissance, adresse, ville, departement, code_postal, email, telephone, specialite,nationalite,matricule,formation,cycle,niveau,annee FROM Etudiants WHERE id = :id";
@@ -30,6 +32,12 @@
         echo "ID non spécifié.";
         exit();
     }
+    // vérification si la date est dans la plage acceptée
+     if ($date_naissance < '1900-01-01'|| $date_naissance > '2015-12-31' ){
+        echo "La date de naissance doit etre comprise entre 1900 et 2015.";
+     }else{
+        echo "la date de naissance est valide.";
+     }
     ?>
     <header>
         <div><img src="assets/images/chapeau.png" alt="Logo ESTAD"></div>
@@ -72,7 +80,7 @@
 
     <footer>
         <div><img src="assets/images/chapeau.png" alt="Logo ESTAD"></div>
-        <span>copyrigth&copy; 2024 ESTAD University</span>
+        <span>copyrigth&copy; <?php echo date("Y");?> ESTAD University</span>
     </footer>
 </body>
 </html>

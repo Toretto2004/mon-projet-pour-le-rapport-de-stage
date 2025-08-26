@@ -1,4 +1,3 @@
-
 <?php
  session_start();
  
@@ -49,8 +48,7 @@ if(isset($_GET['delete'])) {
 
 
 // Requête pour récupérer les formations
-$query = "
-    SELECT id,
+$query = " SELECT id,
    libelle AS types_formation 
    FROM
     `typesformation`
@@ -80,16 +78,30 @@ $typesformation = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <li><a href="student_list.php">Les étudiants</a></li>
                 <li><a href="user_management.php">Les utilisateurs</a></li>
                 <li><a href="type_of_formation.php">Les formations</a></li>
-                <li><a href="#">Les filières</a></li>
-                <li><a href="#">Les filières par formation</a></li>
-                <li><a href="#">Les spécialités</a></li>
+                <li><a href="filière.php">Les filières</a></li>
+                <li><a href="filiere_par_formation.php">Les filières par formation</a></li>
+                <li><a href="specialite.php">Les spécialités</a></li>
+                <li><a href="waiting_student_list.php">Les étudiants à valider</a></li>
                 <li><a href="logout.php">Déconnexion</a></li>
             </ul>
         </div>
         <div class="main-content">
+        <div class="hamburger-menu">
+                <div class="line line-1"></div>
+                <div class="line line-2"></div>
+                <div class="line line-3"></div>
+        </div>
+        
             <header>
                 <h1><?php echo 'Gestion des types de formation'; ?></h1>
             </header>
+            <div class="content">
+                <?php if($message): ?>
+                    <div class="message"><?php echo $message; ?></div>
+                <?php endif; ?>
+                <?php if($error): ?>
+                    <div class="error"><?php echo $error; ?></div>
+                <?php endif; ?>
             <div class="content">
                 <h1>Ajouter un type de formation</h1>
 
@@ -113,8 +125,14 @@ $typesformation = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             <td><?php echo htmlspecialchars($types_formation['id'] ?? 'N/A'); ?></td>
                            <td><?php echo htmlspecialchars($types_formation['types_formation'] ?? 'N/A'); ?></td>
                            <td>
-                                <a href="edit_formation.php?id=<?php echo htmlspecialchars($types_formation['id']); ?>">Modifier</a>
-                                <a href="type_of_formation.php?delete=<?php echo htmlspecialchars($types_formation['id']); ?>" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur?')">Supprimer</a>
+                                <div class="action-links">
+                                    <a href="edit_type_formation.php?id=<?php echo htmlspecialchars($types_formation['id']); ?>" class="edit-link">
+                                        <i class="fas fa-edit"></i> Modifier
+                                    </a>
+                                    <a href="type_of_formation.php?delete=<?php echo htmlspecialchars($types_formation['id']); ?>" class="delete-link" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce type de formation ?')">
+                                        <i class="fas fa-trash"></i> Supprimer
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                         <?php endforeach; ?>
@@ -123,9 +141,12 @@ $typesformation = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
         </div>
     </div>
-    <footer>
-        <div><img src="assets/images/chapeau.png" alt="Logo ESTAD"></div>
-        <span>copyright&copy; 2024 ESTAD University</span>
-    </footer>
+    <script>
+        const menu_hamburger = document.querySelector(".hamburger-menu")
+        const container = document.querySelector(".sidebar")
+        menu_hamburger.addEventListener('click',()=>(
+            container.classList.toggle('mobile-menu')
+        ))
+    </script>
 </body>
 </html>

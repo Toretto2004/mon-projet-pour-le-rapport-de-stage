@@ -52,6 +52,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $cycle = 'BTS';
             break;
     }
+
+    $statut = "En attente";
     try {
         // Préparer et exécuter la requête SQL pour compter le nombre d'étudiants pour l'année en cours et le type de formation
         $query = "SELECT COUNT(*) AS nombre_etudiants FROM Etudiants WHERE annee = :annee AND type_formation_id = :type_formation";
@@ -70,8 +72,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $numero_ordre = ($numero_enregistrement +1) . date("Y") . (date("Y") + 1);
 
         // Préparer la requête SQL pour l'insertion des données
-        $query = "INSERT INTO Etudiants (prenom, deuxieme_prenom, nom_de_famille, sexe, date_de_naissance, adresse, ville, departement, code_postal, email, telephone, nationalite, type_formation_id, filiere_id, specialite_id, niveau, cycle, annee, numero_ordre, matricule)
-                  VALUES (:prenom, :deuxieme_prenom, :nom_de_famille, :sexe, :date_de_naissance, :adresse, :ville, :departement, :code_postal, :email, :telephone, :nationalite, :type_formation, :filiere, :specialite, :niveau, :cycle, :annee, :numero_ordre, :matricule)";
+        $query = "INSERT INTO Etudiants (prenom, deuxieme_prenom, nom_de_famille, sexe, date_de_naissance, adresse, ville, departement, code_postal, email, telephone, nationalite, type_formation_id, filiere_id, specialite_id, niveau, cycle, annee, numero_ordre, matricule, statut)
+                  VALUES (:prenom, :deuxieme_prenom, :nom_de_famille, :sexe, :date_de_naissance, :adresse, :ville, :departement, :code_postal, :email, :telephone, :nationalite, :type_formation, :filiere, :specialite, :niveau, :cycle, :annee, :numero_ordre, :matricule, :statut)";
 
         $stmt = $db->prepare($query);
 
@@ -96,6 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $stmt->bindParam(':annee', $annee);
         $stmt->bindParam(':numero_ordre', $numero_ordre);
         $stmt->bindParam(':matricule', $matricule);
+        $stmt->bindParam(':statut', $statut);
 
         // Exécuter la requête
         if ($stmt->execute()) {

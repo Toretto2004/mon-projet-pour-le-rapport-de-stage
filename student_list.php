@@ -42,6 +42,7 @@ $query = "
         typesformation tf ON e.type_formation_id = tf.id
     LEFT JOIN 
         filieres f ON e.filiere_id = f.id
+    WHERE statut = 'Validé'    
 ";
 $stmt = $db->prepare($query);
 $stmt->execute();
@@ -66,66 +67,83 @@ $etudiants = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <li><a href="student_list.php">Les étudiants</a></li>
                 <li><a href="user_management.php">Les utilisateurs</a></li>
                 <li><a href="type_of_formation.php">Les formations</a></li>
-                <li><a href="#">Les filières</a></li>
-                <li><a href="#">Les filières par formation</a></li>
-                <li><a href="#">Les spécialités</a></li>
+                <li><a href="filière.php">Les filières</a></li>
+                <li><a href="filiere_par_formation.php">Les filières par formation</a></li>
+                <li><a href="specialite.php">Les spécialités</a></li>
+                <li><a href="waiting_student_list.php">Les étudiants à valider</a></li>
                 <li><a href="logout.php">Déconnexion</a></li>
             </ul>
         </div>
         <div class="main-content">
+
+        <div class="hamburger-menu">
+                <div class="line line-1"></div>
+                <div class="line line-2"></div>
+                <div class="line line-3"></div>
+        </div>
+
             <header>
                 <h1><?php echo 'Gestions des étudiants'; ?></h1>
             </header>
             <div class="content">
                 <h1>Liste des étudiants d'ESTAD</h1>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>N°</th>
-                            <th>Nom & Prénom</th>
-                            <th>Matricule</th>
-                            <th>Type de formation</th>
-                            <th>Filière</th>
-                            <th>Spécialité</th>
-                            <th>Cycle</th>
-                            <th>Niveau</th>
-                            <th>Sexe</th>
-                            <th>Date de naissance</th>
-                            <th>E-mail</th>
-                            <th>Téléphone</th>
-                            <th>Nationalité</th>
-                            <th>Année</th>
-                            <th>Numéro d'ordre</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach($etudiants as $etudiant): ?>
-                        <tr>
-                            <td><?php echo htmlspecialchars($etudiant['id'] ?? 'N/A'); ?></td>
-                            <td><?php echo htmlspecialchars(($etudiant['prenom'] ?? '') . ' ' . ($etudiant['deuxieme_prenom'] ?? '') . ' ' . ($etudiant['nom_de_famille'] ?? '')) ?: 'N/A'; ?></td>
-                            <td><?php echo htmlspecialchars($etudiant['matricule'] ?? 'N/A'); ?></td>
-                            <td><?php echo htmlspecialchars($etudiant['type_formation'] ?? 'N/A'); ?></td>
-                            <td><?php echo htmlspecialchars($etudiant['filiere'] ?? 'N/A'); ?></td>
-                            <td><?php echo htmlspecialchars($etudiant['specialite'] ?? 'N/A'); ?></td>
-                            <td><?php echo htmlspecialchars($etudiant['cycle'] ?? 'N/A'); ?></td>
-                            <td><?php echo htmlspecialchars($etudiant['niveau'] ?? 'N/A'); ?></td>
-                            <td><?php echo htmlspecialchars($etudiant['sexe'] ?? 'N/A'); ?></td>
-                            <td><?php echo htmlspecialchars($etudiant['date_de_naissance'] ?? 'N/A'); ?></td>
-                            <td><?php echo htmlspecialchars($etudiant['email'] ?? 'N/A'); ?></td>
-                            <td><?php echo htmlspecialchars($etudiant['telephone'] ?? 'N/A'); ?></td>
-                            <td><?php echo htmlspecialchars($etudiant['nationalite'] ?? 'N/A'); ?></td>
-                            <td><?php echo htmlspecialchars($etudiant['annee'] ?? 'N/A'); ?></td>
-                            <td><?php echo htmlspecialchars($etudiant['numero_ordre'] ?? 'N/A'); ?></td>
-                        </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>N°</th>
+                                <th>Nom & Prénom</th>
+                                <th>Matricule</th>
+                                <th>Type de formation</th>
+                                <th>Filière</th>
+                                <th>Cycle</th>
+                                <th>Niveau</th>
+                                <th>Spécialité</th>
+                                <th>Sexe</th>
+                                <th>Date de naissance</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Nationalité</th>
+                                <th>Année</th>
+                                <th>Numéro d'ordre</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach($etudiants as $etudiant): ?>
+                            <tr>
+                                <td><?php echo htmlspecialchars($etudiant['id'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars(($etudiant['prenom'] ?? '') . ' ' . ($etudiant['deuxieme_prenom'] ?? '') . ' ' . ($etudiant['nom_de_famille'] ?? '')) ?: 'N/A'; ?></td>
+                                <td><?php echo htmlspecialchars($etudiant['matricule'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars($etudiant['type_formation'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars($etudiant['filiere'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars($etudiant['cycle'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars($etudiant['niveau'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars($etudiant['specialite'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars($etudiant['sexe'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars($etudiant['date_de_naissance'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars($etudiant['email'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars($etudiant['telephone'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars($etudiant['nationalite'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars($etudiant['annee'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars($etudiant['numero_ordre'] ?? 'N/A'); ?></td>
+                            </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
     <footer>
         <div><img src="assets/images/chapeau.png" alt="Logo ESTAD"></div>
-        <span>copyright&copy; 2024 ESTAD University</span>
+        <span>copyright&copy; <?php echo date("Y");?> ESTAD University</span>
     </footer>
+    <script>
+        const menu_hamburger = document.querySelector(".hamburger-menu")
+        const container = document.querySelector(".sidebar")
+        menu_hamburger.addEventListener('click',()=>(
+            container.classList.toggle('mobile-menu')
+        ))
+    </script>
 </body>
 </html>

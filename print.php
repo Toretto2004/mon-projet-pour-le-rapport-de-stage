@@ -41,7 +41,7 @@
     <div class="buttons">
         <button onclick="window.location.href='index.php'">Retour à l'accueil</button>
         <button onclick="window.print()">Imprimer</button>
-    </div>
+</div>
     <div class="a4-container">
         <div class="inner-border">
             <div class="header">

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="assets/css/login.css"> 
-    <title>Connection</title>
+    <link rel="stylesheet" href="assets/css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Connexion - ESTAD</title>
 </head>
 <body>
 <?php
@@ -20,23 +21,39 @@
             Developpement)</span></span>
 </header>
 
-<div class="A1"> 
+<div class="wrapper"> 
     <form action="check_rights.php" method="post">
-        <label class="Q1" for="">Pseudo</label> <br>
-        <div class="D1"><input name="pseudo" type="text" placeholder="Entrer votre pseudo" > </div> <br>
-        <label class="Q2" for="">Mot de passe</label> <br>
-        <div class="D2"><input name="mot_de_passe" type="password" placeholder="Entrer mot de passe" ></div>  <br>
+        <h1>Connexion</h1>
+        <div class="input-box">
+            <i class="fas fa-user"></i>
+            <input name="pseudo" type="text" placeholder="Nom d'utilisateur" required>
+        </div> 
+        <div class="input-box">
+            <i class="fas fa-lock"></i>
+            <input name="mot_de_passe" type="password" placeholder="Mot de passe" required>
+        </div>  
+
+        <div class="remember-forgot">
+            <div class="remember-me">
+                <input type="checkbox" id="remember" name="remember">
+                <label for="remember">Se souvenir de moi</label>
+            </div>
+            <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+        </div>
+
         <?php
         if ($etat === 'error') {
-            echo ' <div class="D2"><p style="color: red;">Erreur: Identifiant ou mot de passe incorrect</p> </div>';
+            echo '<div class="D2"><p>Erreur: Identifiant ou mot de passe incorrect</p></div>';
         }
         ?>
-        <button type="submit">Se connecter</button><br>
+
+        <button type="submit" class="btn">Se connecter</button>
     </form>
 </div>
+
 <footer>
     <div><img src="assets/images/chapeau.png" alt="Logo ESTAD"></div>
-    <span>copyrigth&copy; 2024 ESTAD University</span>
+    <span>copyright&copy; <?php echo date("Y");?> ESTAD University</span>
 </footer>
 </body>
 </html>

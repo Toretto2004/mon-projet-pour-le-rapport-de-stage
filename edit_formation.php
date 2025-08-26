@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -28,7 +27,7 @@ if(isset($_POST['update_formation'])) {
     $typesformation = $_POST['libelle'];
 
     if(!empty($typesformation )) {
-        $query = "UPDATE typesformation SET libelle = :libelle, WHERE id = :id";
+        $query = "UPDATE typesformation SET libelle = :libelle WHERE id = :id";
         $stmt = $db->prepare($query);
         $stmt->bindParam(':libelle', $typesformation);
         $stmt->bindParam(':id', $id);
@@ -48,7 +47,7 @@ if(isset($_POST['update_formation'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modifier l'utilisateur - ESTAD</title>
+    <title>Modifier la formation - ESTAD</title>
     <link rel="stylesheet" href="assets/css/admin.css">
     <link rel="stylesheet" href="assets/css/user_management.css">
 </head>
@@ -61,6 +60,9 @@ if(isset($_POST['update_formation'])) {
                 <li><a href="student_list.php">Les étudiants</a></li>
                 <li><a href="user_management.php">Les utilisateurs</a></li>
                 <li> <a href="type_of_formations">Les formations</a> </li>
+                <li><a href="filière.php">Les filières</a></li>
+                <li><a href="specialite.php">Les spécialités</a></li>
+                <li><a href="waiting_student_list.php">Les étudiants à valider</a></li>
                 <li><a href="logout.php">Déconnexion</a></li>
             </ul>
         </div>
@@ -82,7 +84,7 @@ if(isset($_POST['update_formation'])) {
     </div>
     <footer>
         <div><img src="assets/images/chapeau.png" alt="Logo ESTAD"></div>
-        <span>copyright&copy; 2024 ESTAD University</span>
+        <span>copyright&copy; <?php echo date("Y");?> ESTAD University</span>
     </footer>
 </body>
 </html>
